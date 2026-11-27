@@ -1,0 +1,7 @@
+name: zeppo-image-commands
+version: 1.0.0
+description: "Dot-prefix commands on the Zeppo Discord bot that bypass the LLM and call the active image provider (ComfyUI) directly: .imagine/.image (txt2img) and .edit (img2img)."
+author: ChrisL2000
+kind: backend
+provides_hooks:
+  - post_gateway_admission

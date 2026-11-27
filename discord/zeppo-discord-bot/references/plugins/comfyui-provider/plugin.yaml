@@ -1,0 +1,5 @@
+name: comfyui
+version: 1.0.0
+description: "ComfyUI image generation backend (local or remote server). Text-to-image and image-to-image via ComfyUI's REST API."
+author: ChrisL2000
+kind: backend

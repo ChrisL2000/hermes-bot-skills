@@ -1,0 +1,31 @@
+services:
+    jigasi:
+        image: ghcr.io/jitsi/jigasi:stable-11248
+        restart: ${RESTART_POLICY:-unless-stopped}
+        network_mode: host
+        depends_on:
+            - prosody
+        volumes:
+            - ${CONFIG}/jigasi:/config:Z
+        environment:
+            - ENABLE_AUTH
+            - ENABLE_GUESTS
+            - XMPP_AUTH_DOMAIN
+            - XMPP_GUEST_DOMAIN
+            - XMPP_MUC_DOMAIN
+            - XMPP_INTERNAL_MUC_DOMAIN
+            - XMPP_SERVER=127.0.0.1
+            - XMPP_PORT=5222
+            - XMPP_DOMAIN
+            - PUBLIC_URL
+            - JIGASI_SIP_URI
+            - JIGASI_SIP_PASSWORD
+            - JIGASI_SIP_SERVER
+            - JIGASI_SIP_PORT
+            - JIGASI_SIP_TRANSPORT
+            - JIGASI_XMPP_USER
+            - JIGASI_XMPP_PASSWORD
+            - JIGASI_BREWERY_MUC
+            - JIGASI_PORT_MIN
+            - JIGASI_PORT_MAX
+            - TZ

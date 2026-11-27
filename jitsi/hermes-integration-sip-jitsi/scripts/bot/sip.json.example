@@ -1,0 +1,8 @@
+{
+  "user": "bot",
+  "secret": "<bot-sip-password-from-robertdobbs-sip-creds.txt>",
+  "server": "100.120.245.25",
+  "server_port": 5060,
+  "bind_ip": "100.93.126.10",
+  "sip_port": 5080
+}

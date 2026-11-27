@@ -1,0 +1,189 @@
+<!-- meet.dobbscloud.com front door v0.3 (2026-11-23). Welcome page (scoped to #welcome_page) plus a random
+     meeting-stage backdrop (#largeVideoContainer). bg-1..7 also replace Jitsi's 7 stock virtual backgrounds
+     via nginx (frontdoor.conf). -->
+<style>
+@font-face {
+  font-family: "FD Narrow";
+  src: url("/frontdoor/LiberationSansNarrow-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+#welcome_page {
+  --fd-cream: #efe6d0;
+  --fd-paper: #f6f0e1;
+  --fd-ink: #141210;
+  --fd-red: #d7261e;
+  --fd-red-dark: #a8170f;
+  --fd-type: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", monospace;
+  --fd-head: "FD Narrow", Impact, "Arial Narrow", sans-serif;
+  background: var(--fd-cream) !important;
+  color: var(--fd-ink);
+}
+
+/* ---- header: the collage ---- */
+#welcome_page .header {
+  background: var(--fd-ink) url("/frontdoor/collage-v0.1.jpg") center center / cover no-repeat !important;
+  min-height: max(600px, calc(100vw / 2.4));
+}
+#welcome_page .header-watermark-container { visibility: hidden; }
+
+/* title + subtitle become pasted-on paper strips */
+#welcome_page .header-text-title {
+  font-size: 0 !important;
+  line-height: 0;
+  margin: 150px auto 0 !important;
+  display: table;
+}
+#welcome_page .header-text-title::before {
+  content: "MEET.DOBBSCLOUD";
+  display: inline-block;
+  font: 700 76px/1 var(--fd-head);
+  letter-spacing: 1px;
+  color: var(--fd-cream);
+  background: var(--fd-ink);
+  padding: 10px 22px 12px;
+  transform: rotate(-2.5deg);
+  box-shadow: 7px 9px 0 rgba(0,0,0,.45);
+}
+#welcome_page .header-text-subtitle {
+  font-size: 0 !important;
+  display: table !important;
+  margin: 14px auto 26px !important;
+}
+#welcome_page .header-text-subtitle::before {
+  content: "Slack, now with webcams.";
+  display: inline-block;
+  font: 700 23px/1.2 var(--fd-type);
+  color: var(--fd-paper);
+  background: var(--fd-red);
+  padding: 6px 16px;
+  transform: rotate(1.5deg);
+  box-shadow: 5px 6px 0 rgba(0,0,0,.4);
+}
+
+/* the form: a coupon clipped from the back of a pamphlet */
+#welcome_page #enter_room {
+  background: var(--fd-paper) !important;
+  border: 3px solid var(--fd-ink) !important;
+  outline: 2px dashed var(--fd-ink);
+  outline-offset: 6px;
+  border-radius: 0 !important;
+  padding: 12px !important;
+  box-shadow: 12px 14px 0 rgba(0,0,0,.5);
+  position: relative;
+}
+#welcome_page #enter_room::before {
+  content: "\261E  NAME YOUR DEVIVAL";
+  position: absolute;
+  top: -15px; left: 18px;
+  font: 700 13px/1 var(--fd-type);
+  letter-spacing: 2px;
+  background: var(--fd-ink);
+  color: var(--fd-cream);
+  padding: 5px 9px;
+}
+#welcome_page .enter-room-input-container { background: transparent !important; }
+#welcome_page .enter-room-input {
+  background: var(--fd-cream) !important;
+  color: var(--fd-ink) !important;
+  font: 700 18px/1.2 var(--fd-type) !important;
+  border: 2px solid var(--fd-ink) !important;
+  border-radius: 0 !important;
+}
+#welcome_page .enter-room-input::placeholder { color: #6b6152 !important; }
+#welcome_page .enter-room-input:focus { outline: 3px solid var(--fd-red) !important; outline-offset: 1px; }
+#welcome_page .welcome-page-button {
+  background: var(--fd-red) !important;
+  color: var(--fd-paper) !important;
+  font: 700 22px/1 var(--fd-head) !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid var(--fd-ink) !important;
+  border-radius: 0 !important;
+}
+#welcome_page .welcome-page-button:hover { background: var(--fd-red-dark) !important; }
+#welcome_page .welcome-page-button:focus-visible { outline: 3px solid var(--fd-ink) !important; outline-offset: 2px; }
+#welcome_page .welcome-page-settings .toolbox-button {
+  background: var(--fd-paper) !important;
+  border: 2px solid var(--fd-ink);
+  border-radius: 0 !important;
+}
+#welcome_page .welcome-page-settings svg { fill: var(--fd-ink) !important; }
+
+/* ---- below the fold ---- */
+#welcome_page .welcome-cards-container { background: var(--fd-cream) !important; }
+#welcome_page .welcome-card--blue {
+  background: var(--fd-paper) !important;
+  color: var(--fd-ink) !important;
+  border: 2px dashed var(--fd-ink);
+  border-radius: 0 !important;
+  font-family: var(--fd-type);
+  position: relative;
+}
+#welcome_page .welcome-card--blue::after {
+  content: "VOID WHERE PROHIBITED \00B7  NO FNORDS WERE HARMED IN THIS MEETING";
+  position: absolute; right: 14px; bottom: 10px;
+  font: 700 11px/1 var(--fd-type); letter-spacing: 1.5px; color: var(--fd-red);
+}
+#welcome_page .meetings-list-empty .description { color: var(--fd-ink) !important; font-family: var(--fd-type); }
+#welcome_page .welcome-footer { background: var(--fd-ink) !important; }
+#welcome_page .welcome-footer-row-1-text { color: var(--fd-cream) !important; font-family: var(--fd-type); }
+
+#fd-credits {
+  background: var(--fd-ink);
+  color: #b9ae96;
+  font: 12px/1.6 var(--fd-type);
+  text-align: center;
+  padding: 0 16px 22px;
+}
+#fd-credits a { color: var(--fd-cream); text-decoration: underline; }
+
+/* ---- small screens ---- */
+@media (max-width: 720px) {
+  #welcome_page .header { min-height: 520px; }
+  #welcome_page .header { background-position: 94% center !important; }
+  #welcome_page .header-text-title { margin-top: 96px !important; }
+  #welcome_page .header-text-title::before { font-size: 40px; padding: 8px 12px; }
+  #welcome_page .header-text-subtitle::before { font-size: 17px; }
+  #welcome_page .welcome-card--blue::after { position: static; display: block; margin: 0 0 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcome_page * { transition: none !important; animation: none !important; }
+}
+</style>
+<style>
+/* Meeting stage: one of bg-1..15 at random, darkened so tiles and names stay readable. The stage colour is an
+   inline style set by LargeVideo, hence !important. */
+#largeVideoContainer {
+  background: linear-gradient(rgba(14,12,10,.58), rgba(14,12,10,.58)),
+              var(--fd-stage, none) center center / cover no-repeat #141210 !important;
+}
+</style>
+<script>
+(function () {
+  var n = 1 + Math.floor(Math.random() * 15);
+  document.documentElement.style.setProperty('--fd-stage', 'url("/frontdoor/bg-v0.3/bg-' + n + '.jpg")');
+})();
+</script>
+<script>
+(function () {
+  function addCredits() {
+    var page = document.getElementById('welcome_page');
+    if (!page || document.getElementById('fd-credits')) return !!page;
+    var foot = page.querySelector('.welcome-footer') || page;
+    var d = document.createElement('div');
+    d.id = 'fd-credits';
+    d.innerHTML = 'Front-door art CC BY-NC-SA 2.0 from public-domain Dada prints and openly licensed photos — ' +
+      '<a href="/frontdoor/credits.html">credits</a>. ' +
+      '“Bob” is a trademark of the SubGenius Foundation, Inc.; this site is not affiliated with it.';
+    foot.appendChild(d);
+    return true;
+  }
+  if (addCredits()) return;
+  var mo = new MutationObserver(function () { if (addCredits()) mo.disconnect(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!addCredits()) mo.observe(document.body, { childList: true, subtree: true });
+  });
+  setTimeout(function () { mo.disconnect(); }, 15000);
+})();
+</script>
